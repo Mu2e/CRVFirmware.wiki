@@ -1,6 +1,63 @@
-ROC debug notes to debug the different ROC buffers. 
+# ROC debugging notes 
+
+# Useful registers
+
+- 0x00 - Control register
+- 0x01 - Status
+- 0x19 - PLL control
+- 0x20 - Data request headers
+- 0x35 - Test counter
+- 0x36 - uBunch counter
+- 0x41 - EWT counters  
+- 0x42 - Heartbeat counter
+- 0x85 - Output trace
+- 0x1023 - FEB test counter 
+
+# Telnet cheat sheet
+
+Start Telnet in screen session: 
+
+```bash
+./home/mu2ecrv/CRVFirmware/scripts/telnetToRoc.sh 
+```
+
+Basic read/write commands:
+
+```bash
+RD <reg>           # Read a single value from register
+RDI <reg> <n>      # Read n values from register
+RDM <reg> <n> <m>  # Read multiple values with delay
+WR <reg> <value>   # Write value to register
+```
+
+Status commands:
+
+```bash
+PWR                # Get ROC power info 
+RD 1               # Monitor ROC status 
+RD 77              # Monitor markers 
+RD 3C              # Check heartbeats 
+RD 3D             # Check trigger requests
+```
+
+Control commands:
+
+```bash
+RESET              # Reset the ROC
+TRIG 1            # Set trigger mode to 1 (TDAQ mode)
+TRIG 0            # Set trigger mode to 0 (RJ45 mode) 
+PWRRST 25         # Power cycle FEB ports
+```
+
+Setup commands:
+
+```bash
+LC                # For FEB commands, e.g. LC CMBENA 1
+LP <port>         # Select FEB port (1-4)
+```
 
 # Buffer Overview/Data Flow
+
 * input FPGA input/rx FIFOs
 * input FPGA RAM
 * main FPGA link input buffer
