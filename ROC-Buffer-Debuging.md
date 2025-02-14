@@ -37,7 +37,9 @@ PWR                # Get ROC power info
 RD 1               # Monitor ROC status 
 RD 77              # Monitor markers 
 RD 3C              # Check heartbeats 
-RD 3D             # Check trigger requests
+RD 3D              # Check trigger requests
+RD 35              # Read ROC test counter 
+LC RD 23           # Read FEB test counter 
 ```
 
 Control commands:
