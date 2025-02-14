@@ -46,16 +46,16 @@ Control commands:
 
 ```bash
 RESET              # Reset the ROC
-TRIG 1            # Set trigger mode to 1 (TDAQ mode)
-TRIG 0            # Set trigger mode to 0 (RJ45 mode) 
-PWRRST 25         # Power cycle FEB ports
+TRIG 1             # Set trigger mode to 1 (TDAQ mode)
+TRIG 0             # Set trigger mode to 0 (RJ45 mode) 
+PWRRST 25          # Power cycle FEB ports
 ```
 
 Setup commands:
 
 ```bash
-LC                # For FEB commands, e.g. LC CMBENA 1
-LP <port>         # Select FEB port (1-4)
+LC                 # For FEB commands, e.g. LC CMBENA 1
+LP <port>          # Select FEB port (1-4)
 ```
 
 # Buffer Overview/Data Flow
