@@ -40,6 +40,7 @@ RD 3C              # Check heartbeats
 RD 3D              # Check trigger requests
 RD 35              # Read ROC test counter 
 LC RD 23           # Read FEB test counter 
+LC ID              # Get FEB info
 ```
 
 Control commands:
