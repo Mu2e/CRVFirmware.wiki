@@ -99,6 +99,9 @@ The read pointer are set/read with ```404``` (High) and ```405``` (Low). The dat
 For input FPGA 1 and 2 use ```8XX``` and ```CXX``` respectively.
 
 ## Input FPGA RX buffers
-TODO
+The data that comes from the FEBs is first stored in input FIFOs. Since its usually processed immediately, the processing needs to be switched off to see the data there. This is done by setting bit-6 in CRC register at ```0x400``` to ```0```. For example, to ```0x488```.
+The FIFO content can be read out on ```0x420``` (port 1). The PHY error status can be read with ```0x414```, CRS status with ```0x415``` and **not-empty with** ```0x416```. The PHY can be reset by setting bit-0  in CRC register at ```0x400``` to ```1```, this auto-clears. So for example, write ```0x489```.
+
+
 
 
